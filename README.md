@@ -1,0 +1,134 @@
+# Arisha Qamar — Portfolio
+
+A premium, editorial portfolio for **Arisha Qamar**, a Software Engineering
+graduate and Computer Science Instructor. Built with the Next.js App Router,
+TypeScript, Tailwind CSS v4, Framer Motion, GSAP ScrollTrigger and Lucide icons.
+
+**Positioning:** Software Engineer · Computer Science Instructor  
+**Tone:** Warm, feminine, editorial, professional — not a generic student template.
+
+---
+
+## Quick start
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
+npm start          # serve the production build
+```
+
+Copy `.env.example` to `.env.local` if you want to set the public site URL or
+connect the contact form to a delivery service.
+
+---
+
+## What is included
+
+| Area | Details |
+| --- | --- |
+| Hero | Editorial split layout, animated blush/lavender atmosphere, arch portrait placeholder, floating role labels, two CTAs, entrance animation |
+| About | Split image/text layout, degree cards, professional introduction, credentials, signature |
+| Education | Five-step vertical timeline with GSAP ScrollTrigger line drawing and staggered reveals |
+| Experience | Current-position feature card plus two previous-role cards, using only the supplied facts |
+| Skills | Interactive deep-plum section for C, C++, Java, JavaScript, C#, Python and MySQL — no invented percentages |
+| What I Do | Three service cards: Computer Science Education, Programming & Software Development, IT Lab Instruction |
+| Contact | Placeholder contact rows, validated form, success/error states, optional Resend or webhook delivery |
+| Footer | Editorial wordmark, navigation, social placeholders, back-to-top |
+| Motion | Framer Motion reveals, GSAP timeline, scroll progress, desktop cursor glow, marquee, reduced-motion support |
+| SEO | Metadata, Open Graph image, Person JSON-LD, sitemap, robots, semantic landmarks |
+| Accessibility | Skip link, focus-visible styles, labelled form fields, error announcements, keyboard-friendly menu |
+
+---
+
+## Project structure
+
+```
+src/
+  app/
+    layout.tsx          document shell, fonts and metadata
+    page.tsx            single-page portfolio composition + Person JSON-LD
+    globals.css         design tokens, base styles and shared utilities
+    not-found.tsx       404 page
+    opengraph-image.tsx generated social share image
+    sitemap.ts, robots.ts, icon.svg
+    api/contact/route.ts form validation + optional delivery
+  components/portfolio/
+    SiteHeader.tsx      sticky navigation, active-section state, mobile menu
+    Hero.tsx            first-screen experience
+    Marquee.tsx         editorial role ribbon
+    About.tsx           professional introduction
+    Education.tsx       GSAP-powered timeline
+    Experience.tsx      current and previous roles
+    Skills.tsx          interactive skill cards
+    Services.tsx        three service cards
+    Contact.tsx         contact details + validated form
+    SiteFooter.tsx      footer and social placeholders
+    PortraitPlaceholder.tsx
+    ScrollProgress.tsx
+    CursorGlow.tsx
+    Reveal.tsx
+    SectionHeading.tsx
+    Monogram.tsx
+  data/site.ts          all editable content in one place
+```
+
+---
+
+## Editing content
+
+All copy, navigation, education, experience, skills, services and contact
+placeholders live in **`src/data/site.ts`**.
+
+### Contact details
+
+The email, phone and LinkedIn values are intentionally placeholders:
+
+- `your.email@example.com`
+- `+92 3XX XXXXXXX`
+- `linkedin.com/in/your-profile`
+
+Replace them with the real details before publishing. The LinkedIn row becomes
+clickable as soon as you add an `href` value.
+
+### Portrait
+
+`src/components/portfolio/PortraitPlaceholder.tsx` renders a lightweight,
+original SVG portrait placeholder. Replace it with a real photograph using
+`next/image` when one is available. No stock portrait is used, so the site does
+not present a fictional person.
+
+### Contact form delivery
+
+`src/app/api/contact/route.ts` validates every submission server-side. To receive
+messages, configure one of these in `.env.local`:
+
+1. **Resend** — `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`
+2. **Webhook** — `CONTACT_WEBHOOK_URL`
+
+Without a delivery provider the endpoint still validates and accepts the
+submission, so the UI remains fully testable. No message is emailed.
+
+---
+
+## Design tokens
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `cream` | `#FFF8F5` | Primary background |
+| `blush` | `#E8A8B8` | Highlights, accents, interactive states |
+| `plum` | `#542B4A` | Headings, buttons, feature sections |
+| `lavender` | `#D8C3D5` | Cards, subtle backgrounds |
+| `charcoal` | `#28212B` | Body text |
+| `berry` | `#963D55` | Form errors |
+
+Typography: **Cormorant Garamond** for editorial display and **Inter** for body/UI.
+
+---
+
+## Notes
+
+- No fabricated achievements, employers, dates, percentages or contact details.
+- Experience descriptions stay within the facts supplied in the brief.
+- The site is a single page with anchor navigation; the 404 page links back home.
+- Animations respect `prefers-reduced-motion`.

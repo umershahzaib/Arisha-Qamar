@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#542B4A"/>
+  <circle cx="32" cy="32" r="25" fill="none" stroke="#FFF8F5" stroke-opacity=".22"/>
+  <text x="32" y="41" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-style="italic" fill="#FFF8F5">AQ</text>
+  <circle cx="32" cy="50" r="1.5" fill="#E8A8B8"/>
+</svg>
