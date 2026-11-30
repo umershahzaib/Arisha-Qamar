@@ -104,6 +104,7 @@ export function Skills() {
         <div className="absolute -right-40 -top-20 h-[34rem] w-[34rem] rounded-full bg-blush/12 blur-3xl" />
         <div className="absolute -bottom-32 -left-32 h-[28rem] w-[28rem] rounded-full bg-lavender/10 blur-3xl" />
         <div className="dot-grid-light absolute inset-0 opacity-20 [mask-image:radial-gradient(ellipse_at_60%_40%,black,transparent_70%)]" />
+        <div className="grid-floor-light absolute -bottom-16 left-1/2 h-[22rem] w-[52rem] -translate-x-1/2 opacity-40" />
       </div>
 
       <div className="container-lux relative z-10">

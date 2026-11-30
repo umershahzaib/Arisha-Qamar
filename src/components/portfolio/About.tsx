@@ -1,8 +1,8 @@
 import { BookOpen, GraduationCap, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/portfolio/Reveal";
 import { SectionHeading } from "@/components/portfolio/SectionHeading";
-import { PortraitPlaceholder } from "@/components/portfolio/PortraitPlaceholder";
-import { FlowerLine } from "@/components/portfolio/Monogram";
+import { Tilt3D } from "@/components/portfolio/Tilt3D";
+import { FlowerLine, Monogram, Sparkle } from "@/components/portfolio/Monogram";
 
 const tags = ["Software Engineering", "Education", "IT Instruction"];
 
@@ -17,22 +17,66 @@ export function About() {
         <div className="absolute -left-40 bottom-0 h-[24rem] w-[24rem] rounded-full bg-lavender/25 blur-3xl" />
       </div>
 
-      <div className="container-lux grid items-center gap-16 lg:grid-cols-[0.88fr_1.12fr] lg:gap-20">
+      <div className="container-lux grid items-center gap-16 lg:grid-cols-[0.92fr_1.08fr] lg:gap-20">
         <Reveal className="relative mx-auto w-full max-w-[430px]">
-          <div
-            aria-hidden="true"
-            className="absolute -left-6 top-16 h-28 w-28 rounded-full border border-plum/10"
-          />
           <div
             aria-hidden="true"
             className="dot-grid absolute -right-5 -top-6 h-24 w-24 opacity-35"
           />
+          <div
+            aria-hidden="true"
+            className="absolute -left-8 top-24 h-28 w-28 rounded-full border border-plum/10"
+          />
           <FlowerLine className="absolute -bottom-14 -right-10 h-28 w-28 text-plum/15" />
 
-          <PortraitPlaceholder variant="about" />
+          <div className="scene">
+            <Tilt3D max={9}>
+              <div className="card-3d relative overflow-hidden rounded-[2rem] p-7 sm:p-8">
+                <div
+                  aria-hidden="true"
+                  className="dot-grid pointer-events-none absolute inset-0 opacity-25 [mask-image:radial-gradient(ellipse_at_85%_8%,black,transparent_62%)]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-16 -right-12 h-44 w-44 rounded-full bg-blush/25 blur-3xl"
+                />
+
+                <div className="relative flex items-center justify-between gap-4">
+                  <span className="eyebrow text-plum/55">
+                    <Sparkle className="h-2.5 w-2.5 text-blush" />
+                    The approach
+                  </span>
+                  <Monogram className="h-10 w-10 text-sm" />
+                </div>
+
+                <blockquote className="relative mt-8">
+                  <p className="font-serif text-[1.7rem] leading-[1.28] text-plum sm:text-[1.85rem]">
+                    Making complex ideas feel{" "}
+                    <em className="italic text-plum/60">clear</em> — and helping
+                    students build{" "}
+                    <em className="italic text-plum/60">confidence</em> with
+                    technology.
+                  </p>
+                </blockquote>
+
+                <div className="relative mt-8 h-px w-full bg-plum/10" />
+
+                <div className="relative mt-5 flex items-end justify-between gap-4">
+                  <span className="font-serif text-lg italic leading-none text-plum">
+                    Arisha Qamar
+                  </span>
+                  <span className="text-right text-[8px] font-semibold uppercase leading-[1.7] tracking-[0.2em] text-charcoal/45">
+                    Software Engineer
+                    <br />
+                    CS Instructor
+                  </span>
+                </div>
+              </div>
+            </Tilt3D>
+          </div>
 
           <div className="mt-5 grid grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-plum/10 bg-cream/80 p-4 backdrop-blur-sm">
+            <div className="lift-3d rounded-2xl border border-plum/10 bg-cream/80 p-4 backdrop-blur-sm">
               <GraduationCap
                 className="h-5 w-5 text-plum/70"
                 aria-hidden="true"
@@ -47,7 +91,7 @@ export function About() {
                 Indus University, Karachi
               </p>
             </div>
-            <div className="rounded-2xl border border-plum/10 bg-lavender/25 p-4">
+            <div className="lift-3d rounded-2xl border border-plum/10 bg-lavender/25 p-4">
               <BookOpen
                 className="h-5 w-5 text-plum/70"
                 aria-hidden="true"

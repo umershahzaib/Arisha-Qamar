@@ -68,28 +68,14 @@ export const siteConfig = {
     { label: "Contact", href: "#contact" },
   ] satisfies NavItem[],
   floatingLabels: [
-    { label: "Software Engineer", className: "left-[-6%] top-[12%] sm:left-[-9%]" },
-    { label: "Educator", className: "right-[-5%] top-[43%] sm:right-[-8%]" },
-    { label: "Programmer", className: "bottom-[13%] left-[-4%] sm:left-[-7%]" },
+    { label: "Educator", className: "-right-6 top-[22%]" },
+    { label: "Programmer", className: "-left-4 -bottom-8" },
   ],
   contact: {
     email: {
       label: "Email",
-      value: "your.email@example.com",
-      href: "mailto:your.email@example.com",
-      placeholder: true,
-    },
-    phone: {
-      label: "Phone",
-      value: "+92 3XX XXXXXXX",
-      href: "tel:+923000000000",
-      placeholder: true,
-    },
-    linkedin: {
-      label: "LinkedIn",
-      value: "linkedin.com/in/your-profile",
-      href: "",
-      placeholder: true,
+      value: "arishaqamar03@gmail.com",
+      href: "mailto:arishaqamar03@gmail.com",
     },
   },
 } as const;

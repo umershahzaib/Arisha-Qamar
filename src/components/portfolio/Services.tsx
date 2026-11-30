@@ -8,6 +8,7 @@ import {
 import { services, type ServiceIcon } from "@/data/site";
 import { Reveal } from "@/components/portfolio/Reveal";
 import { SectionHeading } from "@/components/portfolio/SectionHeading";
+import { Tilt3D } from "@/components/portfolio/Tilt3D";
 import { Sparkle } from "@/components/portfolio/Monogram";
 
 const icons: Record<ServiceIcon, LucideIcon> = {
@@ -49,39 +50,45 @@ export function Services() {
             const Icon = icons[service.icon];
 
             return (
-              <Reveal key={service.title} delay={0.06 + index * 0.08}>
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.8rem] border border-plum/10 bg-cream/70 p-7 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-plum hover:bg-plum hover:shadow-[0_36px_80px_-55px_rgba(84,43,74,0.85)] sm:p-8">
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-blush via-lavender to-blush opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                  />
-
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl border border-plum/10 bg-lavender/35 text-plum transition-colors duration-500 group-hover:border-blush/30 group-hover:bg-blush/15 group-hover:text-blush">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span
+              <Reveal
+                key={service.title}
+                delay={0.06 + index * 0.08}
+                className="h-full"
+              >
+                <Tilt3D max={6} scale={1.005} className="h-full">
+                  <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.8rem] border border-plum/10 bg-cream/70 p-7 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-plum hover:bg-plum hover:shadow-[0_36px_80px_-55px_rgba(84,43,74,0.85)] sm:p-8">
+                    <div
                       aria-hidden="true"
-                      className="font-serif text-4xl italic leading-none text-plum/10 transition-colors duration-500 group-hover:text-cream/15"
-                    >
-                      0{index + 1}
-                    </span>
-                  </div>
+                      className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-blush via-lavender to-blush opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    />
 
-                  <h3 className="mt-8 font-serif text-[1.65rem] leading-tight text-plum transition-colors duration-500 group-hover:text-cream">
-                    {service.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-charcoal/60 transition-colors duration-500 group-hover:text-cream/65">
-                    {service.description}
-                  </p>
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="grid h-12 w-12 place-items-center rounded-2xl border border-plum/10 bg-lavender/35 text-plum transition-colors duration-500 group-hover:border-blush/30 group-hover:bg-blush/15 group-hover:text-blush">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="font-serif text-4xl italic leading-none text-plum/10 transition-colors duration-500 group-hover:text-cream/15"
+                      >
+                        0{index + 1}
+                      </span>
+                    </div>
 
-                  <div className="mt-auto pt-8">
-                    <div className="h-px w-full bg-plum/10 transition-colors duration-500 group-hover:bg-cream/15" />
-                    <p className="mt-4 text-[8px] font-semibold uppercase tracking-[0.18em] text-plum/45 transition-colors duration-500 group-hover:text-blush/80">
-                      {service.focus}
+                    <h3 className="mt-8 font-serif text-[1.65rem] leading-tight text-plum transition-colors duration-500 group-hover:text-cream">
+                      {service.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-charcoal/60 transition-colors duration-500 group-hover:text-cream/65">
+                      {service.description}
                     </p>
-                  </div>
-                </article>
+
+                    <div className="mt-auto pt-8">
+                      <div className="h-px w-full bg-plum/10 transition-colors duration-500 group-hover:bg-cream/15" />
+                      <p className="mt-4 text-[8px] font-semibold uppercase tracking-[0.18em] text-plum/45 transition-colors duration-500 group-hover:text-blush/80">
+                        {service.focus}
+                      </p>
+                    </div>
+                  </article>
+                </Tilt3D>
               </Reveal>
             );
           })}

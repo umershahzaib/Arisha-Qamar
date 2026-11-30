@@ -9,11 +9,9 @@ import {
   CheckCircle2,
   Loader2,
   Mail,
-  Phone,
   Send,
 } from "lucide-react";
-import { LinkedInIcon } from "@/components/portfolio/SocialIcons";
-import { siteConfig } from "@/data/site";
+import { experience, siteConfig } from "@/data/site";
 import { SectionHeading } from "@/components/portfolio/SectionHeading";
 import { Reveal } from "@/components/portfolio/Reveal";
 import { Sparkle } from "@/components/portfolio/Monogram";
@@ -73,22 +71,7 @@ const contactItems = [
     label: siteConfig.contact.email.label,
     value: siteConfig.contact.email.value,
     href: siteConfig.contact.email.href,
-    placeholder: siteConfig.contact.email.placeholder,
     icon: Mail,
-  },
-  {
-    label: siteConfig.contact.phone.label,
-    value: siteConfig.contact.phone.value,
-    href: siteConfig.contact.phone.href,
-    placeholder: siteConfig.contact.phone.placeholder,
-    icon: Phone,
-  },
-  {
-    label: siteConfig.contact.linkedin.label,
-    value: siteConfig.contact.linkedin.value,
-    href: siteConfig.contact.linkedin.href,
-    placeholder: siteConfig.contact.linkedin.placeholder,
-    icon: LinkedInIcon,
   },
 ];
 
@@ -185,7 +168,7 @@ export function Contact() {
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-plum/10 bg-cream/70 text-plum/75 transition-colors duration-300 group-hover:border-blush/40 group-hover:bg-blush/20">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <span className="min-w-0">
+                  <span className="min-w-0 flex-1">
                     <span className="block text-[8px] font-semibold uppercase tracking-[0.22em] text-plum/50">
                       {item.label}
                     </span>
@@ -193,28 +176,21 @@ export function Contact() {
                       {item.value}
                     </span>
                   </span>
-                  {item.placeholder ? (
-                    <span className="ml-auto shrink-0 rounded-full border border-plum/10 bg-lavender/30 px-2 py-1 text-[7px] font-semibold uppercase tracking-[0.16em] text-plum/45">
-                      Placeholder
-                    </span>
-                  ) : null}
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 text-plum/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-plum"
+                    aria-hidden="true"
+                  />
                 </>
               );
 
               return (
                 <Reveal key={item.label} delay={0.06 + index * 0.06}>
-                  {item.href ? (
-                    <a
-                      href={item.href}
-                      className="group flex items-center gap-3.5 rounded-2xl border border-plum/10 bg-cream/55 p-3.5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-plum/20 hover:bg-cream/85"
-                    >
-                      {content}
-                    </a>
-                  ) : (
-                    <div className="group flex items-center gap-3.5 rounded-2xl border border-plum/10 bg-cream/55 p-3.5 backdrop-blur-sm">
-                      {content}
-                    </div>
-                  )}
+                  <a
+                    href={item.href}
+                    className="lift-3d group flex items-center gap-3.5 rounded-2xl border border-plum/10 bg-cream/55 p-3.5 backdrop-blur-sm hover:border-plum/20 hover:bg-cream/85"
+                  >
+                    {content}
+                  </a>
                 </Reveal>
               );
             })}
@@ -223,18 +199,34 @@ export function Contact() {
           <Reveal delay={0.2} className="mt-8 flex items-start gap-3 rounded-2xl border border-plum/10 bg-cream/45 p-4">
             <Sparkle className="mt-0.5 h-3 w-3 shrink-0 text-blush" />
             <p className="text-[11px] leading-relaxed text-charcoal/55">
-              Contact details are shown as editable placeholders. Replace them
-              with your real email, phone number, and LinkedIn profile before
-              publishing.
+              Prefer to write directly? You can send an email anytime using the
+              address above — or use the form and it will reach the same inbox.
             </p>
+          </Reveal>
+
+          <Reveal
+            delay={0.26}
+            className="card-3d mt-6 flex items-center gap-4 rounded-2xl p-4"
+          >
+            <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-plum/10 bg-lavender/30 font-serif text-sm italic text-plum">
+              AQ
+            </span>
+            <div className="min-w-0">
+              <p className="text-[7px] font-semibold uppercase tracking-[0.2em] text-plum/45">
+                Currently
+              </p>
+              <p className="mt-1 text-[11px] leading-snug text-charcoal/70">
+                {experience[0].role} · {experience[0].institution}
+              </p>
+            </div>
           </Reveal>
         </div>
 
         <Reveal delay={0.1}>
-          <div className="relative overflow-hidden rounded-[2rem] border border-plum/10 bg-cream/80 p-6 shadow-[0_40px_100px_-60px_rgba(84,43,74,0.6)] backdrop-blur-xl sm:p-8">
+          <div className="card-3d relative overflow-hidden rounded-[2rem] p-6 sm:p-8">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-blush/20 blur-2xl"
+              className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-blush/25 blur-2xl"
             />
 
             <div className="relative">

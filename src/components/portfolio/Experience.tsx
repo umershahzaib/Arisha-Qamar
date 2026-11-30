@@ -8,6 +8,7 @@ import {
 import { experience, type ExperienceIcon } from "@/data/site";
 import { Reveal } from "@/components/portfolio/Reveal";
 import { SectionHeading } from "@/components/portfolio/SectionHeading";
+import { Tilt3D } from "@/components/portfolio/Tilt3D";
 import { FlowerLine, Sparkle } from "@/components/portfolio/Monogram";
 
 const icons: Record<ExperienceIcon, LucideIcon> = {
@@ -48,7 +49,7 @@ export function Experience() {
         </div>
 
         <Reveal delay={0.08} className="mt-14">
-          <article className="grain relative overflow-hidden rounded-[2rem] bg-plum p-7 text-cream shadow-[0_40px_100px_-60px_rgba(84,43,74,0.9)] sm:p-10 lg:p-12">
+          <article className="card-3d-dark grain relative overflow-hidden rounded-[2rem] bg-plum p-7 text-cream shadow-[0_40px_100px_-60px_rgba(84,43,74,0.9)] sm:p-10 lg:p-12">
             <div
               aria-hidden="true"
               className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-blush/15 blur-3xl"
@@ -109,42 +110,48 @@ export function Experience() {
             const Icon = icons[entry.icon];
 
             return (
-              <Reveal key={`${entry.role}-${entry.institution}`} delay={0.08 + index * 0.08}>
-                <article className="group relative h-full overflow-hidden rounded-[1.7rem] border border-plum/10 bg-cream/75 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:border-blush/60 hover:shadow-[0_30px_70px_-50px_rgba(84,43,74,0.7)] sm:p-7">
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="grid h-12 w-12 place-items-center rounded-xl border border-plum/10 bg-lavender/30 text-plum/80 transition-colors duration-500 group-hover:bg-blush/40">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <div className="text-right">
-                      <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-plum/45">
-                        Previous
-                      </p>
-                      <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-charcoal/55">
-                        {entry.period}
-                      </p>
+              <Reveal
+                key={`${entry.role}-${entry.institution}`}
+                delay={0.08 + index * 0.08}
+                className="h-full"
+              >
+                <Tilt3D max={5} scale={1.005} className="h-full">
+                  <article className="group relative h-full overflow-hidden rounded-[1.7rem] border border-plum/10 bg-cream/75 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:border-blush/60 hover:shadow-[0_30px_70px_-50px_rgba(84,43,74,0.7)] sm:p-7">
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="grid h-12 w-12 place-items-center rounded-xl border border-plum/10 bg-lavender/30 text-plum/80 transition-colors duration-500 group-hover:bg-blush/40">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <div className="text-right">
+                        <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-plum/45">
+                          Previous
+                        </p>
+                        <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-charcoal/55">
+                          {entry.period}
+                        </p>
+                      </div>
                     </div>
-                  </div>
 
-                  <h3 className="mt-7 font-serif text-[1.65rem] leading-tight text-plum">
-                    {entry.role}
-                  </h3>
-                  <p className="mt-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-plum/55">
-                    {entry.institution}
-                  </p>
-                  <p className="mt-4 text-sm leading-relaxed text-charcoal/60">
-                    {entry.description}
-                  </p>
+                    <h3 className="mt-7 font-serif text-[1.65rem] leading-tight text-plum">
+                      {entry.role}
+                    </h3>
+                    <p className="mt-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-plum/55">
+                      {entry.institution}
+                    </p>
+                    <p className="mt-4 text-sm leading-relaxed text-charcoal/60">
+                      {entry.description}
+                    </p>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-plum/10 pt-4">
-                    <span className="text-[8px] font-semibold uppercase tracking-[0.2em] text-charcoal/35">
-                      Experience
-                    </span>
-                    <ArrowUpRight
-                      className="h-4 w-4 text-plum/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blush"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </article>
+                    <div className="mt-6 flex items-center justify-between border-t border-plum/10 pt-4">
+                      <span className="text-[8px] font-semibold uppercase tracking-[0.2em] text-charcoal/35">
+                        Experience
+                      </span>
+                      <ArrowUpRight
+                        className="h-4 w-4 text-plum/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blush"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </article>
+                </Tilt3D>
               </Reveal>
             );
           })}

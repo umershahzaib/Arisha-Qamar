@@ -27,15 +27,15 @@ connect the contact form to a delivery service.
 
 | Area | Details |
 | --- | --- |
-| Hero | Editorial split layout, animated blush/lavender atmosphere, arch portrait placeholder, floating role labels, two CTAs, entrance animation |
-| About | Split image/text layout, degree cards, professional introduction, credentials, signature |
+| Hero | Editorial split layout, animated blush/lavender atmosphere, tilting 3D identity card, floating role labels, two CTAs, entrance animation |
+| About | Split panel/text layout, 3D quote card, degree cards, professional introduction, credentials, signature |
 | Education | Five-step vertical timeline with GSAP ScrollTrigger line drawing and staggered reveals |
 | Experience | Current-position feature card plus two previous-role cards, using only the supplied facts |
 | Skills | Interactive deep-plum section for C, C++, Java, JavaScript, C#, Python and MySQL — no invented percentages |
 | What I Do | Three service cards: Computer Science Education, Programming & Software Development, IT Lab Instruction |
-| Contact | Placeholder contact rows, validated form, success/error states, optional Resend or webhook delivery |
-| Footer | Editorial wordmark, navigation, social placeholders, back-to-top |
-| Motion | Framer Motion reveals, GSAP timeline, scroll progress, desktop cursor glow, marquee, reduced-motion support |
+| Contact | Email card, validated form, success/error states, optional Resend or webhook delivery |
+| Footer | Editorial wordmark, navigation, email link, back-to-top |
+| Motion | Framer Motion reveals, GSAP timeline, pointer-driven 3D tilt, falling sakura petals, scroll progress, desktop cursor glow, marquee, reduced-motion support |
 | SEO | Metadata, Open Graph image, Person JSON-LD, sitemap, robots, semantic landmarks |
 | Accessibility | Skip link, focus-visible styles, labelled form fields, error announcements, keyboard-friendly menu |
 
@@ -62,9 +62,10 @@ src/
     Experience.tsx      current and previous roles
     Skills.tsx          interactive skill cards
     Services.tsx        three service cards
-    Contact.tsx         contact details + validated form
-    SiteFooter.tsx      footer and social placeholders
-    PortraitPlaceholder.tsx
+    Contact.tsx         email details + validated form
+    SiteFooter.tsx      footer, navigation and email link
+    Tilt3D.tsx          pointer-driven 3D card tilt
+    SakuraPetals.tsx    decorative falling petal layer
     ScrollProgress.tsx
     CursorGlow.tsx
     Reveal.tsx
@@ -78,25 +79,22 @@ src/
 ## Editing content
 
 All copy, navigation, education, experience, skills, services and contact
-placeholders live in **`src/data/site.ts`**.
+details live in **`src/data/site.ts`**.
 
 ### Contact details
 
-The email, phone and LinkedIn values are intentionally placeholders:
+The site shows a single contact channel — email:
 
-- `your.email@example.com`
-- `+92 3XX XXXXXXX`
-- `linkedin.com/in/your-profile`
+- `arishaqamar03@gmail.com`
 
-Replace them with the real details before publishing. The LinkedIn row becomes
-clickable as soon as you add an `href` value.
+Update it in `siteConfig.contact.email` inside `src/data/site.ts`. The contact
+form on the page uses the same inbox for delivery (see below).
 
-### Portrait
+### 3D motion
 
-`src/components/portfolio/PortraitPlaceholder.tsx` renders a lightweight,
-original SVG portrait placeholder. Replace it with a real photograph using
-`next/image` when one is available. No stock portrait is used, so the site does
-not present a fictional person.
+`src/components/portfolio/Tilt3D.tsx` powers the pointer-driven tilt used by the
+hero card, About panel, service cards and previous-role cards. It only reacts to
+mouse input and stays static when the visitor prefers reduced motion.
 
 ### Contact form delivery
 

@@ -1,20 +1,6 @@
 import { ArrowUp, ArrowUpRight, Mail } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/portfolio/SocialIcons";
 import { siteConfig } from "@/data/site";
 import { Monogram, Sparkle } from "@/components/portfolio/Monogram";
-
-const socialPlaceholders = [
-  {
-    label: "LinkedIn",
-    icon: LinkedInIcon,
-    note: "Add your LinkedIn profile URL",
-  },
-  {
-    label: "GitHub",
-    icon: GitHubIcon,
-    note: "Add your GitHub profile URL",
-  },
-];
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -90,32 +76,27 @@ export function SiteFooter() {
               <ul className="mt-5 space-y-3">
                 <li>
                   <a
+                    href={siteConfig.contact.email.href}
+                    className="link-underline inline-flex items-start gap-2 text-[11px] font-medium tracking-[0.01em] text-cream/65 transition-colors hover:text-blush"
+                  >
+                    <Mail
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span className="break-all">
+                      {siteConfig.contact.email.value}
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="#contact"
                     className="link-underline inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-cream/65 transition-colors hover:text-blush"
                   >
-                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                    Email
+                    Contact form
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </li>
-                {socialPlaceholders.map((social) => {
-                  const Icon = social.icon;
-                  return (
-                    <li key={social.label}>
-                      <span
-                        title={social.note}
-                        aria-label={`${social.label} — link placeholder`}
-                        aria-disabled="true"
-                        className="inline-flex cursor-default items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-cream/40"
-                      >
-                        <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                        {social.label}
-                        <span className="rounded-full border border-cream/10 px-1.5 py-0.5 text-[6px] tracking-[0.12em] text-cream/30">
-                          Soon
-                        </span>
-                      </span>
-                    </li>
-                  );
-                })}
               </ul>
             </div>
           </div>

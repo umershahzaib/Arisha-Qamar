@@ -5,6 +5,7 @@ import { Education } from "@/components/portfolio/Education";
 import { Experience } from "@/components/portfolio/Experience";
 import { Hero } from "@/components/portfolio/Hero";
 import { Marquee } from "@/components/portfolio/Marquee";
+import { SakuraPetals } from "@/components/portfolio/SakuraPetals";
 import { ScrollProgress } from "@/components/portfolio/ScrollProgress";
 import { Services } from "@/components/portfolio/Services";
 import { SiteFooter } from "@/components/portfolio/SiteFooter";
@@ -18,6 +19,7 @@ const personSchema = {
   name: siteConfig.name,
   jobTitle: "Software Engineer & Computer Science Instructor",
   description: siteConfig.description,
+  email: siteConfig.contact.email.value,
   url: siteConfig.url,
   knowsAbout: [
     "Software Engineering",
@@ -62,6 +64,7 @@ export default function HomePage() {
     <>
       <ScrollProgress />
       <CursorGlow />
+      <SakuraPetals />
       <SiteHeader />
 
       <main id="main">

@@ -324,6 +324,128 @@
   border-radius: 999px 999px 1.75rem 1.75rem;
 }
 
+/* ---------- 3D ---------- */
+.scene {
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+}
+
+.tilt-stage {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.tilt-stage[data-tilting="true"] {
+  transition: transform 90ms linear;
+}
+
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms ease;
+  background: radial-gradient(
+    340px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0) 64%
+  );
+  mix-blend-mode: soft-light;
+}
+
+.tilt-stage:hover > .tilt-glare,
+.tilt-stage:focus-within > .tilt-glare {
+  opacity: 1;
+}
+
+.card-3d {
+  border: 1px solid rgba(84, 43, 74, 0.14);
+  background:
+    linear-gradient(
+      158deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 248, 245, 0.78) 46%,
+      rgba(246, 221, 227, 0.62) 100%
+    ),
+    rgba(255, 248, 245, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(84, 43, 74, 0.05),
+    0 2px 4px rgba(84, 43, 74, 0.06),
+    0 34px 70px -48px rgba(84, 43, 74, 0.6),
+    0 12px 22px -16px rgba(84, 43, 74, 0.35);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.card-3d-dark {
+  border: 1px solid rgba(255, 248, 245, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 245, 0.14),
+    0 40px 90px -55px rgba(24, 12, 22, 0.85),
+    0 14px 28px -20px rgba(24, 12, 22, 0.7);
+}
+
+.layer-3d {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(84, 43, 74, 0.1);
+  background: linear-gradient(155deg, rgba(216, 195, 213, 0.5), rgba(232, 168, 184, 0.28));
+  box-shadow: 0 24px 60px -46px rgba(84, 43, 74, 0.65);
+}
+
+.grid-floor,
+.grid-floor-light {
+  background-size: 48px 48px;
+  transform: perspective(560px) rotateX(64deg);
+  transform-origin: bottom center;
+  mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 82%);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 82%);
+}
+
+.grid-floor {
+  background-image:
+    linear-gradient(rgba(84, 43, 74, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(84, 43, 74, 0.2) 1px, transparent 1px);
+}
+
+.grid-floor-light {
+  background-image:
+    linear-gradient(rgba(255, 248, 245, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 248, 245, 0.16) 1px, transparent 1px);
+}
+
+.text-3d {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 0 rgba(255, 255, 255, 0.55),
+    0 3px 0 rgba(232, 168, 184, 0.4),
+    0 20px 44px rgba(84, 43, 74, 0.22);
+}
+
+.lift-3d {
+  transition:
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 500ms ease,
+    border-color 400ms ease,
+    background-color 400ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lift-3d:hover {
+    transform: translate3d(0, -6px, 0);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 42px 78px -50px rgba(84, 43, 74, 0.75),
+      0 16px 26px -18px rgba(84, 43, 74, 0.4);
+  }
+}
+
 /* ---------- effects ---------- */
 .link-underline {
   position: relative;
@@ -404,6 +526,87 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: rgba(84, 43, 74, 0.7);
+}
+
+/* ---------- sakura petals ---------- */
+.sakura-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+.petal {
+  position: absolute;
+  top: -12vh;
+  display: block;
+  animation-name: petalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.petal > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: petalFlip var(--flip, 5s) ease-in-out infinite;
+  filter: drop-shadow(0 2px 2px rgba(84, 43, 74, 0.08));
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(var(--drift, 40px), 20vh, 0) rotate(110deg);
+  }
+  50% {
+    transform: translate3d(0, 52vh, 0) rotate(220deg);
+  }
+  75% {
+    transform: translate3d(calc(var(--drift, 40px) * -0.7), 84vh, 0) rotate(310deg);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 40px) * 0.35), 114vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes petalFlip {
+  0%,
+  100% {
+    transform: scaleX(1) rotate(-8deg);
+  }
+  50% {
+    transform: scaleX(0.45) rotate(10deg);
+  }
+}
+
+@media (max-width: 639px) {
+  .sakura-layer .petal:nth-child(n + 13) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sakura-layer {
+    display: none;
+  }
 }
 
 /* ---------- scrollbar ---------- */
