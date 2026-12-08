@@ -1,8 +1,9 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Sparkles, Waves } from "lucide-react";
 import { Tilt3D } from "@/components/portfolio/Tilt3D";
+import { WaterSurface } from "@/components/portfolio/WaterSurface";
 import { FlowerLine, Sparkle } from "@/components/portfolio/Monogram";
 import { education, experience, siteConfig, skills } from "@/data/site";
 
@@ -41,7 +42,9 @@ export function Hero() {
     >
       {/* ambient background */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <WaterSurface />
         <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_78%_8%,rgba(232,168,184,0.3)_0%,rgba(255,248,245,0)_52%),radial-gradient(90%_80%_at_8%_30%,rgba(216,195,213,0.34)_0%,rgba(255,248,245,0)_58%)]" />
+        <div className="absolute inset-y-0 left-0 w-3/5 bg-[radial-gradient(85%_75%_at_22%_46%,rgba(255,248,245,0.72)_0%,rgba(255,248,245,0.28)_46%,rgba(255,248,245,0)_78%)]" />
         <div className="absolute -right-40 top-24 h-[34rem] w-[34rem] rounded-full bg-blush/20 blur-3xl animate-pulse-soft" />
         <div className="absolute -left-32 top-1/3 h-[26rem] w-[26rem] rounded-full bg-lavender/40 blur-3xl" />
         <div className="grid-floor absolute -right-24 bottom-0 hidden h-[26rem] w-[46rem] opacity-40 lg:block" />
@@ -311,6 +314,10 @@ export function Hero() {
           Code · Classroom · Curiosity
         </span>
         <span>Software Engineering · Education</span>
+        <span className="inline-flex items-center gap-2 text-plum/45">
+          <Waves className="h-3 w-3" aria-hidden="true" />
+          Move your cursor across the water
+        </span>
       </div>
     </section>
   );

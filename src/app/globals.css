@@ -609,6 +609,34 @@
   }
 }
 
+/* ---------- water surface ---------- */
+.water-fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(52% 54% at 76% 26%, rgba(232, 168, 184, 0.38), transparent 72%),
+    radial-gradient(48% 56% at 18% 62%, rgba(216, 195, 213, 0.42), transparent 74%),
+    radial-gradient(72% 70% at 56% 104%, rgba(196, 226, 221, 0.4), transparent 72%),
+    linear-gradient(180deg, #fff8f5 0%, #fcece8 54%, #f7e2e3 100%);
+  animation: waterDrift 20s ease-in-out infinite alternate;
+}
+
+@keyframes waterDrift {
+  0% {
+    transform: scale(1.03) translate3d(-1%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1.05) translate3d(1%, 0.8%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .water-fallback {
+    animation: none;
+    transform: none;
+  }
+}
+
 /* ---------- scrollbar ---------- */
 ::-webkit-scrollbar {
   width: 10px;
